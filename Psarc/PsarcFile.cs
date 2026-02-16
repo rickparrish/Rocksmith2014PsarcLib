@@ -20,16 +20,14 @@ namespace Rocksmith2014PsarcLib.Psarc
 
         public PsarcTOC TOC { get; }
 
-        internal FileStream FileStream { get; }
+        internal Stream FileStream { get; }
 
         internal BinaryReader Reader { get; }
 
-        public PsarcFile(string filePath)
+        public PsarcFile(Stream stream) 
         {
-            FilePath = filePath;
-
             // Setup file stream
-            FileStream = File.OpenRead(filePath);
+            FileStream = stream;
 
             // Setup reader
             Reader = new BinaryReader(FileStream);
@@ -42,6 +40,11 @@ namespace Rocksmith2014PsarcLib.Psarc
 
             // Read manifest
             ReadManifest();
+        }
+
+        public PsarcFile(string filePath) : this(File.OpenRead(filePath))
+        {
+            FilePath = filePath;
         }
 
         public PsarcFile(FileInfo fileInfo) : this(fileInfo.FullName)
